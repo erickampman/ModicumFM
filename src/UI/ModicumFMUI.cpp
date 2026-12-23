@@ -272,6 +272,7 @@ public:
         fTitleText = std::make_unique<TitleText>(this, EmbeddedResources::Almendra_RegularData,
                                                   EmbeddedResources::Almendra_RegularDataSize,
                                                   Color(222, 184, 135), Color(200, 109, 84));
+        fTitleText->setVersion("v" MODICUMFM_VERSION_DISPLAY);
 
         // Preset selector: applies to the whole patch, so it's parented to the UI itself. It
         // shares the generic Dropdown/PopupMenu plumbing; kPresetDropdownId tells it apart.
@@ -1072,7 +1073,7 @@ private:
         fLogo->setHeightPreservingAspect(static_cast<float>(logoH));
         fLogo->setAbsolutePos(m, m + (topPad - logoH) / 2);
         const int titleX = m + static_cast<int>(fLogo->getWidth()) + gap;
-        const int titleW = static_cast<int>(230 * scale);
+        const int titleW = static_cast<int>(375 * scale);   // the wordmark, then the version
         fTitleText->setFontSize(48.0f * scale);
         fTitleText->setSize(static_cast<uint>(titleW), static_cast<uint>(topPad));
         fTitleText->setAbsolutePos(titleX, m);
