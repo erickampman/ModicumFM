@@ -36,7 +36,7 @@ Along the top, left to right: the logo and name, the **Preset** menu, the **Voic
 - **Help** opens this page in a window of its own.
 - The left column holds **FM Engine** above **Low-Pass Filter** and **Filter Envelope**; the large panel on the right is **Operators** (or, on the Voice tab, **Character** above **Expression** and **Pitch**). Along the bottom: **Response | Chorus | Global**.
 
-Knobs: drag up or down, or use the mouse wheel; hold **Ctrl** for fine steps. Double-click or **Shift**-click returns a knob to its default. Menus (the boxes with a chevron) open a list of choices on click.
+Knobs: drag up or down, or use the mouse wheel; hold **Ctrl** for fine steps. Double-click or **Shift**-click returns a knob to its default. The ring round a knob fills up to its value; on a knob that goes either way from zero, a small mark at the top shows zero, and the ring fills from there. Menus (the boxes with a chevron) open a list of choices on click.
 :::
 
 ::: {.callout .callout-note .card}

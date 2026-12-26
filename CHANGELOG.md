@@ -5,6 +5,13 @@ All notable changes to ModicumFM. Versions follow the git tags; the format is
 
 ## [Unreleased]
 
+### Changed
+
+- The editor's knobs are flat: a solid cap with a pointer, and a ring in the panel's colour that
+  shows the value. On a knob that goes either way from zero (Pitch, Env Amount, Brightness and so
+  on) the ring fills from zero, at the top, which has a small mark.
+- The envelope curves are thicker and smoother.
+
 ## [0.9.5] - 2026-12-24
 
 ### Fixed

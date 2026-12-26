@@ -94,7 +94,7 @@ unaffected.
 
 ## Platform-specific code
 
-- `src/UI/BackingScale_mac.mm` (Retina scale) and the AUv2 target are macOS-only.
+- uw-ui's `BackingScale_mac.mm` (Retina scale) and the AUv2 target are macOS-only.
 
 ## Layout
 
@@ -108,9 +108,8 @@ plugin/               the shared plugin definition
 src/plugin.cpp        the raw CLAP plugin: entry point, note/audio/params/state/gui extensions,
                         and the DSP glue (MIDI + params → VoiceManager)
 src/plugin_gui.h      the C seam between plugin.cpp and the GUI shell
-src/UI/               the plugin GUI (reusable NanoVG widgets + the panel)
-                        Knob, RatioKnob, EnvelopeGraph, AlgorithmDiagram (view + picker), Dropdown, PopupMenu, TabBar, GroupBox,
-                        Label, TitleText, Logo, HelpButton; ParamEdit.hpp (multi-param edits); PresetKeys / PresetDump (preset menu + dev-only JSON dumper);
+src/UI/               the plugin GUI, built from uw-ui's widgets (external/uw-ui)
+                        RatioKnob, AlgorithmDiagram (view + picker); PresetKeys / PresetDump (preset menu + dev-only JSON dumper);
                         ModicumFMUI.cpp — the panel, and the CLAP gui extension (UIExporter)
 src/Common/           shim + MIDI + params + utilities
                         pm_compat.h (Apple→portable), pm_midi.* (spec UMP + MIDI-1 decode, incl.
@@ -133,6 +132,7 @@ test/                 in-process self-tests (see TESTING.md)
 docs/                 ROADMAP.md (the macro / template plan)
 dpf/                  DISTRHO Plugin Framework (submodule, + nested pugl) — the GUI layer only
 external/clap         CLAP headers (submodule, pinned 1.2.9) — the plugin and the tests
+external/uw-ui        the editor's shared widgets (submodule; its README has the knob settings)
 ```
 
 VST is a registered trademark of Steinberg Media Technologies GmbH.

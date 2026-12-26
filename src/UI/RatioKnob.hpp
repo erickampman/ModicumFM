@@ -14,8 +14,8 @@
 #ifndef MODICUMFM_RATIOKNOB_HPP
 #define MODICUMFM_RATIOKNOB_HPP
 
-#include "Knob.hpp"
-#include "ParamEdit.hpp"
+#include "uw/ui/Knob.hpp"
+#include "uw/ui/ParamEdit.hpp"
 
 #include <cmath>
 #include <cstdio>
@@ -28,7 +28,7 @@ class RatioKnob : public Knob
 public:
     // The base Knob's own callback is never used: all of its event-handler entry points are
     // overridden below, so it is constructed with none.
-    RatioKnob(Widget* parent, modicumfm::ParamEditCallback* cb, uint32_t ratioId, uint32_t fineId)
+    RatioKnob(Widget* parent, ParamEditCallback* cb, uint32_t ratioId, uint32_t fineId)
         : Knob(parent, nullptr), fCb(cb), fRatioId(ratioId), fFineId(fineId)
     {
         setId(ratioId);
@@ -125,7 +125,7 @@ private:
                                                  9, 10, 11, 12, 13, 14, 15, 16};
     static constexpr double kPixelsPerStep = 10.0;
 
-    modicumfm::ParamEditCallback* fCb;
+    ParamEditCallback* fCb;
     uint32_t fRatioId, fFineId;
     float    fRatio = 1.0f, fFineCents = 0.0f;
     bool     fDragging = false, fFineMode = false;

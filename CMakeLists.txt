@@ -145,6 +145,11 @@ message(STATUS "${PROJECT_NAME} version (shown): ${MODICUMFM_VERSION_DISPLAY}")
 # Only the editor's file gets it, so a commit (which configures again) rebuilds that file alone.
 set_property(SOURCE src/UI/ModicumFMUI.cpp APPEND PROPERTY COMPILE_DEFINITIONS MODICUMFM_VERSION_DISPLAY="${MODICUMFM_VERSION_DISPLAY}")
 target_include_directories(modicumfm_core PRIVATE "${MODICUMFM_UW_CORE_DIR}/src")
+# uw-ui (git submodule): the editor's widgets, header-only. MODICUMFM_UW_UI_DIR points at another clone.
+# Its README has the knobs' settings (UW_UI_KNOBS and so on); this uses the defaults.
+set(MODICUMFM_UW_UI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/uw-ui" CACHE PATH "uw-ui source")
+add_subdirectory("${MODICUMFM_UW_UI_DIR}" "${CMAKE_BINARY_DIR}/uw-ui" EXCLUDE_FROM_ALL)
+target_link_libraries(modicumfm_core PRIVATE uw::ui)
 
 target_include_directories(modicumfm_core PUBLIC
     src                               # plugin_gui.h (the DSP <-> GUI seam)
@@ -163,10 +168,6 @@ target_link_libraries(modicumfm_core PUBLIC pm_framework dgl-opengl)
 add_dependencies(modicumfm_core generate_presets generate_resources)
 # FALSE = no WebView. On macOS this still adds DistrhoUI_macOS.mm (the editor's native window glue).
 dpf__add_plugin_specific_ui_sources(modicumfm_core FALSE)
-if(APPLE)
-    # The live Retina scale of the host window (see the file's header comment).
-    target_sources(modicumfm_core PRIVATE src/UI/BackingScale_mac.mm)
-endif()
 # Dev-only JSON patch dumper (keystroke → file); compiled out of release builds.
 if(MODICUMFM_PRESET_DUMP)
     target_compile_definitions(modicumfm_core PRIVATE MODICUMFM_PRESET_DUMP=1)
