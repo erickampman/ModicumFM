@@ -217,6 +217,7 @@ public:
             knob->setLabel(labelFor(i));
             knob->setAccentColor(accentFor(i));
             knob->configure(s.min, s.max, s.logarithmic, s.def);
+            knob->setInteger(s.integer);
             if (s.def == 0.0f && s.min == -s.max) knob->setOrigin(0.0f);   // an amount either way
             knob->setRealValue(s.def, false);
             knob->setFormatter(formatterFor(i));

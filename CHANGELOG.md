@@ -11,6 +11,7 @@ All notable changes to ModicumFM. Versions follow the git tags; the format is
   shows the value. On a knob that goes either way from zero (Pitch, Env Amount, Brightness and so
   on) the ring fills from zero, at the top, which has a small mark.
 - The envelope curves are thicker and smoother.
+- The Pitch knob turns in whole steps, and a click of the wheel is one step.
 
 ## [0.9.5] - 2026-12-24
 
