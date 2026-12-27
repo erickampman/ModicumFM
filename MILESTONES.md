@@ -47,3 +47,21 @@
 - [x] VST3 / AUv2 via clap-wrapper (2026-10-21, macOS): VST3 offers Tuning, Brightness and Pressure
   note expressions via CLAP_PLUGIN_AS_VST3; AUv2 `aumu MdFM nLKL` passes auval; clap-wrapper's AUv2
   GUI-show patch carried in patches/. Checked by the author in REAPER; Linux build not yet checked
+
+## Stability (2026-12-27)
+The review, its evidence and its limits: [STABILITY.md](STABILITY.md).
+
+### Fixes
+- [x] Low-pass (`ButterLow4`): replaced the direct-form biquads with a state-variable filter, which can't burst when the cutoff closes or run away when it moves fast. Same sound at a fixed cutoff
+- [x] Low-pass: the cutoff never goes below 20 Hz; the knob's range is unchanged
+- [ ] `FinalModule`: treat a non-finite input as 0 and clear the DC blocker's state; add a reset procedure that clears it too
+- [ ] `SlewModule`: with glide off, don't store a non-finite input
+
+### Unit tests
+- [x] Closing cutoff (`pm_lpf_test`): in one step, over 100 ms, and to -14 octaves in 10 ms, at Q 1 and Q 20, 48 and 192 kHz; never much louder than the note, and nearly gone after 1 s
+- [x] Fast cutoff sweeps (`pm_lpf_test`): 16 to 128 Hz, 4 and 8 octaves deep, Q 2 to 20, stay finite and below full scale
+- [x] Low-pass response (`pm_lpf_test`): matches the textbook biquads at fixed cutoffs
+- [x] Low-pass poles (`pm_lpf_test`): inside the circle for any requested cutoff, zero and NaN included, Q 1 to 20, at 44.1 to 192 kHz
+- [ ] Chorus: feedback 0.99, delays 5 and 30 ms, modulation 0.3 to 1000 Hz, dies away after the input stops
+- [ ] Operator feedback at maximum on all operators stays within a fixed bound
+- [ ] Non-finite input: feed `FinalModule` NaN and infinity, then a sine; the output is finite throughout and the sine comes back
