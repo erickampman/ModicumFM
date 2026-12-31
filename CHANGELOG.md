@@ -12,7 +12,7 @@ All notable changes to ModicumFM. Versions follow the git tags; the format is
   on) the ring fills from zero, at the top, which has a small mark.
 - The envelope curves are thicker and smoother.
 - The Pitch knob turns in whole steps, and a click of the wheel is one step.
-- The output is 7.2 dB louder, so the synths play at about the same level: about -18 dBFS RMS for
+- The output is 7.2 dB louder, so the synths play at about the same level: about −18 dBFS RMS for
   the default patch's middle C at velocity 100. Presets and saved projects come out 7.2 dB louder
   too.
 

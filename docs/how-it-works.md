@@ -110,6 +110,11 @@ note pitch ─> Slew (mono glide) + pitch bend + vibrato ──> FM6Op engine
   Character macros). In-UI
   help page (`Resources/help.html`).
 
+**Output.** The voices are summed, then a fixed output trim of +7.2 dB (`kOutputTrim` in
+`src/plugin.cpp`), after Master, brings ModicumFM to the level the synths share: about −18 dBFS RMS
+over the loudest 400 ms of the default patch's middle C at velocity 100. Presets and saved projects
+move with it.
+
 MIDI notes are sample-accurate: `process()` splits rendering at each event's frame offset, then
 renders in 64-sample control chunks, so filter-envelope and pressure modulation update about
 every 1.3 ms. Parameter changes from the host are applied at their event; edits from the editor
