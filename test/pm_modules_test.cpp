@@ -10,12 +10,15 @@
 #include "Module.hpp"
 #include "PitchConverter.hpp"
 #include "PitchConverterModule.hpp"
+#include "SlewModule.hpp"
 #include "pm_midi.h"
 #include "pm_param_data.h"
 #include "pm_params.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <limits>
 
 static int g_fails = 0;
 #define CHECK(cond, msg)                                                                           \
@@ -25,6 +28,9 @@ static int g_fails = 0;
          ++g_fails;                                                                                \
       }                                                                                            \
    } while (0)
+
+// A stand-in upstream module: its output is whatever the test wrote there.
+static const KPBuffPair* passThrough(uint64_t, uint32_t, Module* m) { return &m->output; }
 
 static bool finiteBuf(const float* b, uint32_t n) {
    for (uint32_t i = 0; i < n; ++i)
@@ -137,6 +143,37 @@ int main() {
       CHECK(std::fabs(m.output.first->data[N - 1] - 1.0f) < 0.01f, "Timbre (MPE): the master channel's CC74 still applies");
       DeinitCCConverter(&m);
    }
+
+   // --- Slew (glide): a non-finite pitch isn't kept, with the glide off or on a note's snap. ---
+   for (const float bad : { std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::infinity(),
+                            -std::numeric_limits<float>::infinity() })
+      for (const bool snapping : { false, true }) {
+         const AUParameterAddress id = MODULE_PARAM_ADDRESS(ModuleParamKindSlew, ModuleInstance1, 0);
+         Module src(id, sr, N, nullptr, nullptr, nullptr, passThrough);
+         Module m(id, sr, N, &slewModuleConstantsGroup, InitSlewModule, DeinitSlewModule,
+                  ProcessSlewModule, MIDISlewModule, nullptr, ResetSlewModule);
+         m.addParams(&slewModuleConstantsGroup);
+         m.inputs[SlewParamItemInput].buffer   = &src.output;
+         m.inputs[SlewParamItemInput].upstream = &src;
+         auto run = [&](uint64_t call, float glide, float pitch) {
+            m.params[SlewParamItemRise - 1] = m.params[SlewParamItemFall - 1] = glide;
+            std::fill_n(src.output.first->data, N, pitch);
+            std::fill_n(src.output.second->data, N, pitch);
+            ProcessSlewModule(call, N, &m);
+         };
+         if (snapping) MIDISlewModule(pm::makeNoteOn(69, 0x8000), &m);   // the first note snaps
+         run(1, snapping ? 0.05f : 0.0f, bad);
+         bool finite = true;
+         for (uint64_t call = 2; call < 20; ++call) {                    // 0.2 s: four octaves' worth
+            run(call, 0.05f, 0.5f);
+            finite = finite && finiteBuf(m.output.first->data, N) && finiteBuf(m.output.second->data, N);
+            if (snapping && call == 2)
+               CHECK(m.output.first->data[0] == 0.5f, "Slew: the snap waits for a real pitch");
+         }
+         CHECK(finite, "Slew: finite again as soon as its input is");
+         CHECK(m.output.first->data[N - 1] == 0.5f && m.output.second->data[N - 1] == 0.5f,
+               "Slew: glides to the pitch after a non-finite input");
+      }
 
    if (g_fails == 0)
       std::printf("ALL PASS\n");

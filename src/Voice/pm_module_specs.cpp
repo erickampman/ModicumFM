@@ -56,7 +56,7 @@ const std::vector<ModuleInitSpec>& getModuleInitSpecs() {
       {vibrato1Address, &ccConverterConstantsGroup, InitCCConverter, DeinitCCConverter,
        ProcessCCConverter, MIDICCConverter, nullptr, ResetCCConverter, nullptr},
       {finalAddress, &finalConstantsGroup, InitFinalModule, DeinitFinalModule, ProcessFinalModule,
-       MIDIFinalModule, nullptr, nullptr, SampleRateFinalModule},
+       MIDIFinalModule, nullptr, ResetFinalModule, SampleRateFinalModule},
    };
    return specs;
 }

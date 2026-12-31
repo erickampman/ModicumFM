@@ -154,6 +154,8 @@ const KPBuffPair* ProcessLPFilterModule(uint64_t processCallID, uint32_t count, 
             lop[i + j] = ButterLow4::processWithCoeff(lip[i + j], bcL1, bcL2, stL) * compL;
             rop[i + j] = ButterLow4::processWithCoeff(rip[i + j], bcR1, bcR2, stR) * compR;
         }
+        ButterLow4::clearIfNotFinite(lop + i, n, stL);
+        ButterLow4::clearIfNotFinite(rop + i, n, stR);
 
         lfmp  += n;  rfmp  += n;
         lfmp2 += n;  rfmp2 += n;

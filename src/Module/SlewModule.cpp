@@ -14,6 +14,8 @@
 
 #include "SlewModule.hpp"
 
+#include <cmath>
+
 
 inline float slewSample(float input, float prev, float risePerSample, float fallPerSample);
 
@@ -77,11 +79,16 @@ const KPBuffPair* ProcessSlewModule(uint64_t processCallID, uint32_t count, Modu
     if ((rise <= minSecs && fall <= minSecs) || count == 0) {
         std::copy_n(inL, count, outL);
         std::copy_n(inR, count, outR);
-        if (count > 0) { state->prevL = inL[count - 1]; state->prevR = inR[count - 1]; }
+        // Remember where the glide would start from, but never a NaN or infinity: slewing can't get
+        // back from either.
+        if (count > 0) {
+            if (std::isfinite(inL[count - 1])) state->prevL = inL[count - 1];
+            if (std::isfinite(inR[count - 1])) state->prevR = inR[count - 1];
+        }
         state->snap = false;
         return &module->output;
     }
-    if (state->snap) {
+    if (state->snap && std::isfinite(inL[0]) && std::isfinite(inR[0])) {   // else wait for a real pitch
         state->prevL = inL[0];
         state->prevR = inR[0];
         state->snap  = false;

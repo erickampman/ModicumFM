@@ -363,6 +363,17 @@ target_link_libraries(pm-voicemanager-test PRIVATE pm_framework)
 
 add_executable(pm-lpf-test test/pm_lpf_test.cpp)
 target_link_libraries(pm-lpf-test PRIVATE pm_framework)
+# The output stage clears NaN and infinity (STABILITY.md).
+add_executable(pm-final-test test/pm_final_test.cpp)
+target_link_libraries(pm-final-test PRIVATE pm_framework)
+
+# Cutting the sound off (All Sound Off, a reset) fades instead of clicking.
+add_executable(pm-cut-test test/pm_cut_test.cpp)
+target_link_libraries(pm-cut-test PRIVATE pm_framework)
+
+# A note that takes a sounding note's voice: on time, clean, never lost and never stuck.
+add_executable(pm-steal-test test/pm_steal_test.cpp)
+target_link_libraries(pm-steal-test PRIVATE pm_framework)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
     # pm-selftest only pulls in light headers → fully strict (optionally -Werror in CI).
@@ -372,7 +383,8 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
     endif()
     # tests that pull in vendored headers → relaxed (unused params in inline methods).
     foreach(t pm-module-test pm-adsr-test pm-modules-test pm-factory-test
-              pm-modicumfm-test pm-fm6op-test pm-voicemanager-test pm-lpf-test)
+              pm-modicumfm-test pm-fm6op-test pm-voicemanager-test pm-lpf-test pm-final-test pm-cut-test
+              pm-steal-test)
         target_compile_options(${t} PRIVATE -Wall -Wno-unknown-pragmas -Wno-unused-parameter)
     endforeach()
 endif()
@@ -404,6 +416,14 @@ set_tests_properties(pm-voicemanager PROPERTIES PASS_REGULAR_EXPRESSION "ALL PAS
 
 add_test(NAME pm-lpf COMMAND pm-lpf-test)
 set_tests_properties(pm-lpf PROPERTIES PASS_REGULAR_EXPRESSION "ALL PASS")
+
+add_test(NAME pm-final COMMAND pm-final-test)
+set_tests_properties(pm-final PROPERTIES PASS_REGULAR_EXPRESSION "ALL PASS")
+
+add_test(NAME pm-cut COMMAND pm-cut-test)
+set_tests_properties(pm-cut PROPERTIES PASS_REGULAR_EXPRESSION "ALL PASS")
+add_test(NAME pm-steal COMMAND pm-steal-test)
+set_tests_properties(pm-steal PROPERTIES PASS_REGULAR_EXPRESSION "ALL PASS")
 
 # The UI's Save / Load file format, without the UI.
 add_executable(mfm-presetfile-test test/mfm_presetfile_test.cpp)
