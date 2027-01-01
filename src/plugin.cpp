@@ -584,10 +584,11 @@ private:
 #endif
 };
 
-// Output trim, +7.2 dB: brings the synths to about the same loudness, -18 dBFS RMS over the
-// loudest 400 ms of the default patch's middle C at velocity 100 (it measured -25.2).
+// Output trim, +5.2 dB: brings the synths to about the same loudness, -20 dBFS RMS over the
+// loudest 400 ms of the default patch's middle C at velocity 100 (it measured -25.2). It was
+// -18 at first, but chords of several notes distorted too easily, so all seven came down 2 dB.
 // After Master, so presets and saved projects move with it.
-static constexpr float kOutputTrim = 2.2909f;
+static constexpr float kOutputTrim = 1.8197f;
 
 static void applyOutputTrim(float* left, float* right, uint32_t frames) {
     for (uint32_t i = 0; i < frames; ++i) { left[i] *= kOutputTrim; right[i] *= kOutputTrim; }

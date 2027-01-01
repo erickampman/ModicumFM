@@ -110,8 +110,8 @@ note pitch ─> Slew (mono glide) + pitch bend + vibrato ──> FM6Op engine
   Character macros). In-UI
   help page (`Resources/help.html`).
 
-**Output.** The voices are summed, then a fixed output trim of +7.2 dB (`kOutputTrim` in
-`src/plugin.cpp`), after Master, brings ModicumFM to the level the synths share: about −18 dBFS RMS
+**Output.** The voices are summed, then a fixed output trim of +5.2 dB (`kOutputTrim` in
+`src/plugin.cpp`), after Master, brings ModicumFM to the level the synths share: about −20 dBFS RMS
 over the loudest 400 ms of the default patch's middle C at velocity 100. Presets and saved projects
 move with it.
 
